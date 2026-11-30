@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>20 Receitas de Bolos | Guia Prático</title>
+<meta name="description" content="20 receitas de bolos fáceis, com ingredientes simples e passo a passo claro, para fazer em casa.">
+<style>
+  :root {
+    --bg: #fdf8f4;
+    --surface: #ffffff;
+    --text: #3b2a22;
+    --muted: #7a6358;
+    --brand: #7b3f24;
+    --brand-2: #c9793f;
+    --accent: #f3d9c4;
+    --radius: 16px;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1d1613;
+      --surface: #2a201b;
+      --text: #f6ece6;
+      --muted: #c8b4a8;
+      --brand: #e7a77a;
+      --brand-2: #f0b98d;
+      --accent: #3a2a22;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1d1613;
+    --surface: #2a201b;
+    --text: #f6ece6;
+    --muted: #c8b4a8;
+    --brand: #e7a77a;
+    --brand-2: #f0b98d;
+    --accent: #3a2a22;
+    color-scheme: dark;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Georgia", "Times New Roman", serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100%;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { line-height: 1.2; }
+  h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 16px; }
+  h3 { font-size: 1.1rem; margin-bottom: 6px; }
+  p { margin-bottom: 14px; }
+  .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+  .hero {
+    background: linear-gradient(160deg, var(--brand) 0%, var(--brand-2) 100%);
+    color: #fff;
+    padding: 64px 0 80px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    font-family: system-ui, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.18);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .hero p.lead { font-size: 1.15rem; opacity: 0.95; max-width: 620px; margin: 16px auto 30px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    background: #fff;
+    color: var(--brand);
+    text-decoration: none;
+    padding: 16px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    transition: transform .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .btn svg { width: 20px; height: 20px; }
+  .hero small {
+    display: block;
+    margin-top: 14px;
+    font-family: system-ui, sans-serif;
+    opacity: 0.85;
+    font-size: 0.9rem;
+  }
+
+  section { padding: 64px 0; }
+  section.alt { background: var(--surface); }
+
+  .pain-list { list-style: none; display: grid; gap: 14px; margin-top: 20px; }
+  .pain-list li {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: var(--surface); border-radius: var(--radius); padding: 18px 20px;
+    font-family: system-ui, sans-serif;
+  }
+  .icon {
+    flex: 0 0 40px; height: 40px; border-radius: 10px;
+    background: var(--accent); color: var(--brand);
+    display: grid; place-items: center;
+  }
+  .icon svg { width: 22px; height: 22px; }
+
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 1px solid var(--accent);
+    font-family: system-ui, sans-serif;
+  }
+  .card p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+  .recipes { columns: 2; column-gap: 28px; font-family: system-ui, sans-serif; list-style: none; }
+  .recipes li {
+    break-inside: avoid;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--accent);
+    display: flex; gap: 12px; align-items: center;
+  }
+  .recipes li span.n {
+    flex: 0 0 30px; height: 30px; border-radius: 50%;
+    background: var(--brand); color: #fff;
+    display: grid; place-items: center; font-size: 0.8rem; font-weight: 600;
+  }
+
+  .price-box {
+    text-align: center;
+    background: var(--surface);
+    border: 2px solid var(--brand);
+    border-radius: 24px;
+    padding: 44px 28px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .price-box ul { list-style: none; text-align: left; margin: 22px auto 30px; max-width: 360px; font-family: system-ui, sans-serif; }
+  .price-box li { display: flex; gap: 10px; align-items: center; padding: 6px 0; }
+  .price-box li svg { width: 20px; height: 20px; color: var(--brand); flex: 0 0 20px; }
+  .price-box .btn { background: var(--brand); color: #fff; }
+
+  details {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    font-family: system-ui, sans-serif;
+  }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 12px 0 0; color: var(--muted); }
+
+  .final { text-align: center; }
+  footer {
+    text-align: center; padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px));
+    color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.85rem;
+  }
+
+  @media (max-width: 600px) {
+    .recipes { columns: 1; }
+    .hero { padding: 48px 0 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Guia prático em PDF</span>
+    <h1>20 Receitas de Bolos</h1>
+    <p class="lead">Receitas testadas, ingredientes simples e passo a passo claro para você fazer bolos bonitos e saborosos em casa, mesmo sem experiência.</p>
+    <a class="btn" href="https://pagar.co.mz/p/20-receitas-de-bolos-100pgb" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+      Quero as receitas agora
+    </a>
+    <small>Pagamento seguro · Acesso imediato</small>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Cansado de bolos que não crescem ou desandam?</h2>
+    <p>Você já seguiu uma receita à risca e o resultado foi diferente do que esperava. Isso acontece quando a receita não explica o porquê de cada passo. Este guia resolve isso.</p>
+    <ul class="pain-list">
+      <li>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div><strong>Tempo perdido</strong><br>Receitas longas e confusas que não cabem na sua rotina.</div>
+      </li>
+      <li>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15l4-8 4 5 2-3 2 6"/></svg></span>
+        <div><strong>Bolo que desanda</strong><br>Falta de explicação sobre temperatura, batimento e ponto certo.</div>
+      </li>
+      <li>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+        <div><strong>Ingredientes difíceis de achar</strong><br>Receitas que pedem itens que você nunca usa.</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>O que você vai encontrar dentro</h2>
+    <p>Vinte receitas organizadas para você escolher conforme a ocasião, o tempo disponível e o que tem na despensa.</p>
+    <div class="grid" style="margin-top:24px">
+      <div class="card">
+        <h3>Bolos do dia a dia</h3>
+        <p>Receitas simples, rápidas e com ingredientes que você já tem em casa.</p>
+      </div>
+      <div class="card">
+        <h3>Bolos para festas</h3>
+        <p>Opções para aniversários, encontros e celebrações em família.</p>
+      </div>
+      <div class="card">
+        <h3>Coberturas e recheios</h3>
+        <p>Acabamentos que deixam o bolo com aparência profissional.</p>
+      </div>
+      <div class="card">
+        <h3>Dicas de forno e medidas</h3>
+        <p>Como ajustar temperatura, tempo e tamanho de forma para não errar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Lista de receitas</h2>
+    <p>Um índice rápido para você ver tudo o que está incluído.</p>
+    <ol class="recipes" style="margin-top:20px">
+      <li><span class="n">1</span>Bolo de baunilha fofinho</li>
+      <li><span class="n">2</span>Bolo de chocolate molhadinho</li>
+      <li><span class="n">3</span>Bolo de cenoura com cobertura</li>
+      <li><span class="n">4</span>Bolo de fubá cremoso</li>
+      <li><span class="n">5</span>Bolo de laranja</li>
+      <li><span class="n">6</span>Bolo de limão</li>
+      <li><span class="n">7</span>Bolo de coco</li>
+      <li><span class="n">8</span>Bolo de milho</li>
+      <li><span class="n">9</span>Bolo de iogurte</li>
+      <li><span class="n">10</span>Bolo de banana</li>
+      <li><span class="n">11</span>Bolo de café</li>
+      <li><span class="n">12</span>Bolo de morango</li>
+      <li><span class="n">13</span>Bolo sem glúten</li>
+      <li><span class="n">14</span>Bolo de cacau intenso</li>
+      <li><span class="n">15</span>Bolo de cenoura sem açúcar refinado</li>
+      <li><span class="n">16</span>Bolo de maracujá</li>
+      <li><span class="n">17</span>Bolo de pão de ló</li>
+      <li><span class="n">18</span>Bolo de mandioca</li>
+      <li><span class="n">19</span>Bolo de cupcake para festas</li>
+      <li><span class="n">20</span>Bolo de chocolate com ganache</li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="price-box">
+      <h2>Comece a fazer seus bolos hoje</h2>
+      <p>Acesso imediato após o pagamento. Leia no celular, no computador ou imprima.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>20 receitas completas</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Ingredientes e medidas claros</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Dicas para não errar</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Acesso vitalício</li>
+      </ul>
+      <a class="btn" href="https://pagar.co.mz/p/20-receitas-de-bolos-100pgb" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+        Comprar agora
+      </a>
+      <small style="display:block;margin-top:14px;font-family:system-ui,sans-serif;color:var(--muted)">Pagamento seguro em pagar.co.mz</small>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <details>
+      <summary>Preciso ter experiência na cozinha?</summary>
+      <p>Não. As receitas foram escritas para quem está começando, com passos curtos e explicações sobre o que acontece em cada etapa.</p>
+    </details>
+    <details>
+      <summary>Como recebo o guia?</summary>
+      <p>Logo após a confirmação do pagamento, você recebe o acesso ao material pelo próprio site de pagamento.</p>
+    </details>
+    <details>
+      <summary>Funciona em celular?</summary>
+      <p>Sim. Você pode ler no celular, no computador ou imprimir as páginas que quiser.</p>
+    </details>
+    <details>
+      <summary>E se eu não gostar?</summary>
+      <p>Entre em contacto pelo canal indicado no site de pagamento para tirar dúvidas sobre a sua compra.</p>
+    </details>
+  </div>
+</section>
+
+<section class="alt final">
+  <div class="wrap">
+    <h2>Pronto para fazer o seu melhor bolo?</h2>
+    <p style="margin-bottom:26px">Vinte receitas à sua disposição, com explicações que fazem diferença no resultado.</p>
+    <a class="btn" href="https://pagar.co.mz/p/20-receitas-de-bolos-100pgb" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+      Quero as 20 receitas
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 20 Receitas de Bolos. Todos os direitos reservados.</div>
+</footer>
+
+</body>
+</html>
